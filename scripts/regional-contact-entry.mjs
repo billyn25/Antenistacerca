@@ -1,4 +1,5 @@
 import {applyCommunity} from './communities-page.mjs';
+import {applyRealWorks} from './real-works.mjs';
 import {applyInteriorLayout} from './interior-content-layout.mjs';
 import {applyHomeLayout} from './home-content-layout.mjs';
 import {applyModernFooter} from './modern-footer.mjs';
@@ -54,6 +55,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
   const helpTests=spawnSync(process.execPath,['--test','tests/help-guides.test.mjs'],{stdio:'inherit'});if(helpTests.error)throw helpTests.error;if(helpTests.status!==0)process.exit(helpTests.status||1);
   const communityTests=spawnSync(process.execPath,['--test','tests/communities-page.test.mjs'],{stdio:'inherit'});if(communityTests.error)throw communityTests.error;if(communityTests.status!==0)process.exit(communityTests.status||1);
   applyCommunity('public');
+  applyRealWorks('public');
+  const workTests=spawnSync(process.execPath,['--test','tests/real-works.test.mjs'],{stdio:'inherit'});if(workTests.error)throw workTests.error;if(workTests.status!==0)process.exit(workTests.status||1);
   // Validar lo que se publicará, incluidas las guías y fechas añadidas después del primer audit.
   // Las vistas previas conservan su bloqueo de indexación.
   if(/^Allow:\s*\/$/mi.test(fs.readFileSync('public/robots.txt','utf8'))){

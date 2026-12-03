@@ -1,0 +1,130 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+export const WORKS = [
+  {
+    id: 'trabajo-central-alcala',
+    key: 'madrid/alcala-de-henares',
+    place: 'Alcalá de Henares',
+    title: 'Cambio de central de antena colectiva',
+    image: '/assets/trabajos/alcala-henares-central-colectiva.webp',
+    alt: 'Central Televes AVANT 12 instalada en un armario de telecomunicaciones de una comunidad de vecinos de Alcalá de Henares',
+    summary: 'Sustitución de la central TDT de una comunidad de vecinos por una Televes AVANT 12.',
+    detail: 'La nueva central acondiciona la señal que se distribuye por la instalación colectiva. Si faltan canales en varios pisos, es útil saber si la incidencia se repite en otras viviendas antes de revisar la cabecera; si solo afecta a una toma, también hay que valorar el ramal interior.',
+    related: '/comunidades/',
+    relatedLabel: 'Servicio para comunidades de vecinos',
+  },
+  {
+    id: 'trabajo-antena-guadalajara',
+    key: 'guadalajara/guadalajara',
+    place: 'Guadalajara',
+    title: 'Renovación de antena y amplificación TDT',
+    image: '/assets/trabajos/guadalajara-renovacion-antena.webp',
+    alt: 'Antena exterior direccional instalada junto al alero de un edificio de Guadalajara',
+    summary: 'Sustitución de la antena, el amplificador de mástil, el cable coaxial y la fuente de alimentación.',
+    detail: 'La renovación abarcó la recepción exterior y los elementos que llevan y alimentan la señal. Cuando la recepción es intermitente, conviene revisar esas piezas conjuntamente en lugar de cambiar solo la antena: el amplificador, su alimentación o un cable deteriorado pueden provocar síntomas parecidos.',
+    related: '#tdt',
+    relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
+];
+export const RADIUS_KM = 20;
+export const EDITED = '2026-12-03';
+const DOMAIN = 'https://antenistacerca.es';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v1.css">';
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const routeOf = t => t.provinciaSlug + '/' + t.slug;
+export function distance(a,b) {
+  const r = Math.PI/180;
+  const dLat = (a.latitude-b.latitude)*r, dLon=(a.longitude-b.longitude)*r;
+  const h=Math.sin(dLat/2)**2+Math.cos(a.latitude*r)*Math.cos(b.latitude*r)*Math.sin(dLon/2)**2;
+  return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)));
+}
+export function matches(town,coords) {
+  const key=routeOf(town), location=coords[key];
+  if(!location)return [];
+  return WORKS.map(work=>({work,km:distance(location,coords[work.key]),local:key===work.key}))
+    .filter(item=>item.local||item.km<=RADIUS_KM)
+    .sort((a,b)=>Number(b.local)-Number(a.local)||a.km-b.km);
+}
+function card({work,km,local}, context, town) {
+  const heading = work.title+' en '+work.place;
+  const label = local ? 'Trabajo realizado en '+work.place :
+    context==='near' ? 'Trabajo en '+work.place+' · a unos '+Math.max(1,Math.round(km))+' km de '+town.localidad : 'Trabajo real · '+work.place;
+  return '<article class="ac-work-card" id="'+work.id+'">'+
+   '<a class="ac-work-photo" href="'+work.image+'" aria-label="Ver fotografía completa: '+esc(heading)+'"><img src="'+work.image+'" width="864" height="1536" loading="lazy" decoding="async" alt="'+esc(work.alt)+'"></a>'+
+   '<div class="ac-work-info"><span class="ac-work-tag">'+esc(label)+'</span><h3>'+esc(heading)+'</h3><p>'+esc(work.summary)+'</p>'+
+   (local||context==='community'?'<p>'+esc(work.detail)+'</p>':'')+
+   (local?'<a class="ac-work-link" href="'+work.related+'">'+esc(work.relatedLabel)+' <span aria-hidden="true">→</span></a>':
+   '<a class="ac-work-link" href="/'+work.key+'/#'+work.id+'">Ver trabajo en '+esc(work.place)+' <span aria-hidden="true">→</span></a>')+
+   '</div></article>';
+}
+export function section(items,context,town) {
+  if(!items.length)return '';
+  const hasLocal=items.some(x=>x.local);
+  const title=context==='home'?'Trabajos reales de Antenista Cerca':
+    context==='community'?'Un trabajo real en una antena colectiva':
+    context==='province'?'Trabajos realizados en la provincia':
+    hasLocal?'Trabajos realizados en '+town.localidad+(items.length>1?' y alrededores':''):'Trabajos reales cerca de '+town.localidad;
+  const intro=context==='home'?'Dos intervenciones de nuestros técnicos en el corredor del Henares, con fotografías de los equipos instalados.':
+    context==='community'?'Una renovación de cabecera en una comunidad de vecinos de Alcalá de Henares.':
+    context==='province'?'Fotografías de intervenciones realizadas en localidades de esta provincia.':
+    hasLocal?'Fotografías de intervenciones realizadas, con el municipio indicado en cada caso.':'Intervenciones en localidades próximas, con la ubicación real de cada trabajo.';
+  return '<section class="ac-works" id="trabajos-reales"><div class="wrap"><h2>'+esc(title)+'</h2><p class="ac-works-intro">'+esc(intro)+'</p><div class="ac-works-grid'+(items.length===1?' ac-works-single':'')+'">'+items.map(x=>card(x,context,town)).join('')+'</div>'+
+    (context==='near'&&items.some(x=>!x.local)?'<p class="ac-work-distance">Distancias aproximadas en línea recta entre los puntos de referencia municipales.</p>':'')+
+    '</div></section>';
+}
+export function insertWorks(html, block, context) {
+  assert(!html.includes('id="trabajos-reales"'),'Sección de trabajos duplicada');
+  assert(html.includes('</head>'));
+  // La portada y las fichas municipales ganan visibilidad inmediatamente después del hero.
+  // La página de comunidades mantiene sus accesos y sitúa el caso antes de las guías.
+  if(context==='community'){
+    assert(html.includes('<section class="ac-community-section" id="guias">'));
+    return html.replace('</head>',STYLE+'</head>').replace('<section class="ac-community-section" id="guias">',block+'<section class="ac-community-section" id="guias">');
+  }
+  const hero=html.match(/<section class="hero[^"]*"[\s\S]*?<\/section>/);
+  if(hero)return html.replace('</head>',STYLE+'</head>').replace(hero[0],hero[0]+block);
+  assert.equal(context,'province');
+  const intro=html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>(?:\s*<p class="lead"[^>]*>[\s\S]*?<\/p>)?/);
+  assert(intro,'Provincia sin título principal');
+  return html.replace('</head>',STYLE+'</head>').replace(intro[0],intro[0]+block);
+}
+export function updateDates(root,changed) {
+ const dir=path.join(root,'sitemaps');
+ const files=[path.join(root,'sitemap.xml'),...(fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>f.endsWith('.xml')).map(f=>path.join(dir,f)):[])];
+ const dates=new Set(changed.map(p=>DOMAIN+'/'+(p==='index.html'?'':p.replace(/index\.html$/,''))));
+ for(const file of files)if(fs.existsSync(file)){
+   let xml=fs.readFileSync(file,'utf8');const out=xml.replace(/(<url>\s*<loc>)([^<]+)(<\/loc>)(?:\s*<lastmod>([^<]*)<\/lastmod>)?/g,(all,a,url,b,old)=>{
+     if(!dates.has(url)||old&&old>=EDITED)return all;
+     return a+url+b+'<lastmod>'+EDITED+'</lastmod>';
+   });
+   if(out!==xml)fs.writeFileSync(file,out);
+ }
+}
+export function applyRealWorks(root='public'){
+  const towns=JSON.parse(fs.readFileSync('src/localidades.json','utf8'));
+  const coords=JSON.parse(fs.readFileSync('content/municipal-coordinates.json','utf8')).municipalities;
+  for(const w of WORKS) {
+    assert(coords[w.key]&&towns.some(t=>routeOf(t)===w.key),'Municipio original inexistente: '+w.key);
+    assert(fs.statSync(path.join(root,w.image.slice(1))).size>0,'Fotografía no publicada: '+w.image);
+  }
+  const changed=[];
+  const add=(file,items,context,town)=>{
+    const full=path.join(root,file);const block=section(items,context,town);
+    const h=fs.readFileSync(full,'utf8');const out=insertWorks(h,block,context);
+    assert.equal(out.replace(STYLE,'').replace(block,''),h,'Se modificó contenido existente');
+    fs.writeFileSync(full,out);changed.push(file);
+  };
+  const all=WORKS.map(work=>({work,local:false}));
+  add('index.html',all,'home');
+  add('comunidades/index.html',[all[0]],'community');
+  for(const province of ['madrid','guadalajara'])add(province+'/index.html',all.filter(x=>x.work.key.startsWith(province+'/')),'province');
+  for(const town of towns){
+    const items=matches(town,coords);
+    if(items.length)add(routeOf(town)+'/index.html',items,'near',town);
+  }
+  updateDates(root,changed);
+  console.log('TRABAJOS REALES OK: '+changed.length+' páginas, '+(changed.length-4)+' municipios; imágenes auténticas en los lugares correctos.');
+  return changed;
+}

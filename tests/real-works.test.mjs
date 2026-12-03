@@ -1,0 +1,55 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {WORKS,RADIUS_KM,distance,matches,section,insertWorks,routeOf} from '../scripts/real-works.mjs';
+const coords=JSON.parse(fs.readFileSync('content/municipal-coordinates.json','utf8')).municipalities;
+const towns=JSON.parse(fs.readFileSync('src/localidades.json','utf8'));
+const byKey = new Map(towns.map(t=>[routeOf(t),t]));
+test('case facts, genuine municipality and real distance',()=>{
+ assert.equal(distance(coords[WORKS[0].key],coords[WORKS[0].key]),0);
+ for(const w of WORKS)assert(coords[w.key]&&byKey.get(w.key));
+ assert(matches(byKey.get(WORKS[0].key),coords).find(x=>x.local).work===WORKS[0]);
+ assert(matches(byKey.get(WORKS[1].key),coords).find(x=>x.local).work===WORKS[1]);
+ for(const t of towns)for(const m of matches(t,coords))assert(m.km<=RADIUS_KM);
+ for(const key of ['guadalajara/marchamalo','guadalajara/cabanillas-del-campo','guadalajara/azuqueca-de-henares','guadalajara/alovera'])assert(matches(byKey.get(key),coords).some(x=>x.work===WORKS[1]&&!x.local),key);
+ assert(matches(byKey.get('madrid/torrejon-de-ardoz'),coords).some(x=>x.work===WORKS[0]&&!x.local));
+ assert.equal(matches(byKey.get('bizkaia/bilbao'),coords).length,0);
+});
+test('nearby cases explicitly distinguish location and link to municipal work, not false local claims',()=>{
+ const town=byKey.get('guadalajara/marchamalo');
+ const block=section(matches(town,coords),'near',town);
+ assert.match(block,/Trabajo en Guadalajara · a unos 5 km de Marchamalo/);
+ assert.match(block,/en línea recta entre los puntos de referencia municipales/);
+ assert.match(block,/href="\/guadalajara\/guadalajara\/#trabajo-antena-guadalajara"/);
+ assert.doesNotMatch(block,/Trabajo realizado en Marchamalo/);
+ const local=section(matches(byKey.get(WORKS[1].key),coords),'near',byKey.get(WORKS[1].key));
+ assert.match(local,/Sustitución de la antena, el amplificador de mástil, el cable coaxial y la fuente de alimentación/);
+ const fixture='<html><head><title>Original</title></head><body><main><section class="hero x"><h1>Título original</h1></section><section class="other">Contenido original</section></main></body></html>';
+ const result=insertWorks(fixture,block,'near');
+ assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v1.css">','').replace(block,''),fixture);
+ assert(result.indexOf('id="trabajos-reales"')>result.indexOf('Título original'));
+ assert(result.indexOf('id="trabajos-reales"')<result.indexOf('Contenido original'));
+});
+test('produced pages and assets are intact and local links resolve',()=>{
+ const pages=[['index.html',WORKS],['comunidades/index.html',[WORKS[0]]],['madrid/index.html',[WORKS[0]]],['guadalajara/index.html',[WORKS[1]]]];
+ for(const town of towns){
+   const works=matches(town,coords).map(x=>x.work);
+   if(works.length)pages.push([routeOf(town)+'/index.html',works]);
+ }
+ for(const [name,works] of pages){
+  const html=fs.readFileSync('public/'+name,'utf8');
+  assert.equal((html.match(/id="trabajos-reales"/g)||[]).length,1,name);
+  assert.equal((html.match(/id="ac-works-style"/g)||[]).length,1,name);
+  for(const work of works){
+   assert(html.includes('id="'+work.id+'"'),name+' '+work.id);
+   assert(html.includes('src="'+work.image+'"'),name+' '+work.image);
+   const source=fs.readFileSync('src'+work.image);
+   assert.deepEqual(fs.readFileSync('public'+work.image),source);
+  }
+ }
+ assert(!fs.readFileSync('public/bizkaia/bilbao/index.html','utf8').includes('id="trabajos-reales"'));
+ assert.match(fs.readFileSync('public/guadalajara/guadalajara/index.html','utf8'),/id="tdt"/);
+ assert.match(fs.readFileSync('public/index.html','utf8'),/href="\/madrid\/alcala-de-henares\/#trabajo-central-alcala"/);
+ assert.match(fs.readFileSync('public/index.html','utf8'),/href="\/guadalajara\/guadalajara\/#trabajo-antena-guadalajara"/);
+ assert.equal(pages.length,towns.filter(t=>matches(t,coords).length).length+4);
+});
