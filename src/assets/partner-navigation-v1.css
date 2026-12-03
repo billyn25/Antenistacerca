@@ -1,0 +1,20 @@
+.ac-partner-zones,.ac-partner-guide{padding:clamp(22px,3.5vw,42px) 0;background:#f1f6fa;border-top:1px solid #d9e4ed;color:#173b59}
+.ac-partner-zones .w,.ac-partner-guide .w{width:calc(100% - 32px);max-width:1266px;margin:auto}
+.ac-partner-zones h2,.ac-partner-guide h2{margin:0 0 10px;color:#0a3f73}
+.ac-partner-zones p,.ac-partner-guide p{margin:0 0 12px;line-height:1.6;max-width:930px}
+.ac-partner-grid,.ac-partner-frequencies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:15px 0}
+.ac-partner-card,.ac-partner-frequencies article{min-width:0;padding:16px;border:1px solid #d3e0eb;border-top:3px solid #e88e27;border-radius:10px;background:#fff;overflow-wrap:anywhere}
+.ac-partner-card h3,.ac-partner-frequencies h3{margin:0 0 12px;color:#0a3f73}
+.ac-partner-card p{margin:11px 0 0;font-size:14px!important}
+.ac-partner-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.ac-partner-buttons a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;border-radius:7px;text-decoration:none;font-weight:700;line-height:1.3;color:#fff!important;text-align:center;box-sizing:border-box}
+.ac-partner-buttons .ac-partner-call{background:#cb1b29}.ac-partner-buttons .ac-partner-wa{background:#087d42}
+.ac-partner-buttons a:focus-visible,.ac-partner-index a:focus-visible{outline:3px solid #0a3f73;outline-offset:2px}
+.ac-partner-note{font-size:14px!important;color:#40596c}
+.ac-partner-index{box-sizing:border-box;margin-block:12px 23px;padding:14px 16px;border:1px solid #d6e1ea;border-radius:10px;background:#f7fafc;color:#123953}
+.ac-partner-index strong{display:block;margin:0 0 10px;font-size:15px}
+.ac-partner-index>div{display:flex;flex-wrap:wrap;gap:8px}
+.ac-partner-index a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 11px;border-radius:6px;border:1px solid #bcd0e1;background:#fff;color:#0a3f73;text-decoration:none;font-weight:700;font-size:14px;line-height:1.25;text-align:center;box-sizing:border-box}
+.ac-partner-index a:hover{background:#e5eff8}
+#tdt-madrid-guadalajara,#indice-averias,#contactos-zonas-inicio{scroll-margin-top:115px}
+@media(max-width:680px){.ac-partner-grid,.ac-partner-frequencies{grid-template-columns:1fr}.ac-partner-buttons a{flex:1 1 120px}.ac-partner-index>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.ac-partner-index a{width:100%;min-width:0;overflow-wrap:anywhere}}

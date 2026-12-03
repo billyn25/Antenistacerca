@@ -50,9 +50,13 @@ export function runtime(){
  }}
  const form=document.querySelector('[data-ac-quick-form]');if(!form)return;
  const province=form.querySelector('[name="province"]'),place=form.querySelector('[name="locality"]'),service=form.querySelector('[name="service"]'),detail=form.querySelector('[name="detail"]'),label=form.querySelector('[data-ac-recipient]');
- const contact=()=>['madrid','guadalajara','toledo'].includes(province.value)?{wa:'34614789945',phone:'614 78 99 45'}:{wa:'34641589394',phone:'641 589 394'};
+ const defaultPhone=form.dataset.phone;
+ const contact=()=>((!province.value&&defaultPhone==='34614789945')||['madrid','guadalajara','toledo'].includes(province.value))?{wa:'34614789945',phone:'614 78 99 45'}:{wa:'34641589394',phone:'641 589 394'};
  const sync=()=>{const c=contact();form.dataset.phone=c.wa;label.textContent=province.value?'Contacto para '+province.options[province.selectedIndex].text+': '+c.phone:'Elige provincia para asignar el contacto de tu zona.';
-  if(province.value){for(const link of document.querySelectorAll('header .hcontact a.tel,.mobilebar a[href^="tel:"]')){link.href='tel:+'+c.wa;link.textContent=(link.closest('.mobilebar')?'☎ ':'')+c.phone;}for(const link of document.querySelectorAll('header .hcontact a[href^="https://wa.me/"],.mobilebar a[href^="https://wa.me/"]'))link.href='https://wa.me/'+c.wa;}
+  {for(const link of document.querySelectorAll('header .hcontact a.tel,.mobilebar a[href^="tel:"]')){link.href='tel:+'+c.wa;link.textContent=(link.closest('.mobilebar')?'☎ ':'')+c.phone;}for(const link of document.querySelectorAll('header .hcontact a[href^="https://wa.me/"],.mobilebar a[href^="https://wa.me/"]'))link.href='https://wa.me/'+c.wa;
+   for(const link of document.querySelectorAll('main .hero .actions a[href^="tel:"]')){link.href='tel:+'+c.wa;const text=Array.from(link.childNodes).find(n=>n.nodeType===3);if(text)text.nodeValue='☎ '+c.phone;else link.prepend('☎ '+c.phone);}
+   for(const link of document.querySelectorAll('main .hero .actions a[href^="https://wa.me/"]'))link.href='https://wa.me/'+c.wa;
+  }
  };
  form.addEventListener('change',sync);form.addEventListener('input',sync);
  form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;sync();const c=contact(),extra=detail.value.trim().slice(0,600);const message='Hola, necesito consultar '+service.value+' en '+place.value.trim()+', '+province.options[province.selectedIndex].text+'.'+(extra?'\nDetalles: '+extra:'')+'\n¿Podéis confirmarme disponibilidad y condiciones de atención?';window.open('https://wa.me/'+c.wa+'?text='+encodeURIComponent(message),'_blank','noopener');});
