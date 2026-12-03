@@ -33,11 +33,9 @@ test('TDT actualizada: las fichas muestran ayuda vigente y conservan los canales
   const cards=[...html.matchAll(/class="ac-pro-tag">(RGE[12]|MPE[1-5]) · UHF (\d+) · (\d+) MHz/g)];
   assert.equal(cards.length,2);
   for(const [,mux,uhf,mhz] of cards){assert.equal(Number(uhf),area.channels[mux]);assert.equal(Number(mhz),474+8*(area.channels[mux]-21));}
-  assert.ok(html.includes(TV.reviewed.split('-').reverse().join('/')));
-  assert.ok(html.includes(TV.sources.operators));
-  assert.ok(html.includes(TV.sources.changes));
-  assert.ok(html.includes(TV.sources.rtve_uhd));
-  assert.match(html,/la reorganización no exige cambiar la antena/);
+  assert.match(html,/realiza una búsqueda automática de canales/);
+  for(const url of [...Object.values(TV.sources),RF.source])assert.ok(!html.includes(url));
+  assert.doesNotMatch(html,/ejemplos estatales revisados|La planificación de una frecuencia|asignación municipal y canales UHF|Comprobar cobertura oficial por localidad/);
   assert.doesNotMatch(html,/antes de los cambios|movimientos anunciados para noviembre|undefined/i);
   return html;
  }).join('\n');
