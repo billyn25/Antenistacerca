@@ -13,7 +13,10 @@ test('case facts, genuine municipality and real distance',()=>{
  for(const t of towns)for(const m of matches(t,coords))assert(m.km<=RADIUS_KM);
  for(const key of ['guadalajara/marchamalo','guadalajara/cabanillas-del-campo','guadalajara/azuqueca-de-henares','guadalajara/alovera'])assert(matches(byKey.get(key),coords).some(x=>x.work===WORKS[1]&&!x.local),key);
  assert(matches(byKey.get('madrid/torrejon-de-ardoz'),coords).some(x=>x.work===WORKS[0]&&!x.local));
- assert.equal(matches(byKey.get('bizkaia/bilbao'),coords).length,0);
+ assert.equal(matches(byKey.get('leon/leon'),coords).length,0);
+ assert(matches(byKey.get('bizkaia/ugao-miraballes'),coords).some(x=>x.work===WORKS[4]&&!x.local));
+ assert(matches(byKey.get('bizkaia/zeberio'),coords).some(x=>x.work===WORKS[4]&&x.local));
+ for(const [key,work] of [['bizkaia/lemoa',WORKS[2]],['bizkaia/amorebieta-etxano',WORKS[2]],['alava/elciego',WORKS[3]],['la-rioja/logrono',WORKS[3]]])assert(matches(byKey.get(key),coords).some(x=>x.work===work&&!x.local),key);
 });
 test('nearby cases explicitly distinguish location and link to municipal work, not false local claims',()=>{
  const town=byKey.get('guadalajara/marchamalo');
@@ -24,14 +27,19 @@ test('nearby cases explicitly distinguish location and link to municipal work, n
  assert.doesNotMatch(block,/Trabajo realizado en Marchamalo/);
  const local=section(matches(byKey.get(WORKS[1].key),coords),'near',byKey.get(WORKS[1].key));
  assert.match(local,/Sustitución de la antena, el amplificador de mástil, el cable coaxial y la fuente de alimentación/);
+ const igorre=section(matches(byKey.get(WORKS[2].key),coords),'near',byKey.get(WORKS[2].key));
+ assert.match(igorre,/Instalación de una antena TDT Televés Ellipse/);
+ const laguardia=section(matches(byKey.get(WORKS[3].key),coords),'near',byKey.get(WORKS[3].key));
+ assert.match(laguardia,/dos antenas Zenit orientadas hacia repetidores diferentes/);
  const fixture='<html><head><title>Original</title></head><body><main><section class="hero x"><h1>Título original</h1></section><section class="other">Contenido original</section></main></body></html>';
  const result=insertWorks(fixture,block,'near');
- assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v1.css">','').replace(block,''),fixture);
+ assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v2.css">','').replace(block,''),fixture);
  assert(result.indexOf('id="trabajos-reales"')>result.indexOf('Título original'));
  assert(result.indexOf('id="trabajos-reales"')<result.indexOf('Contenido original'));
 });
 test('produced pages and assets are intact and local links resolve',()=>{
- const pages=[['index.html',WORKS],['comunidades/index.html',[WORKS[0]]],['madrid/index.html',[WORKS[0]]],['guadalajara/index.html',[WORKS[1]]]];
+ const provinces=[...new Set(WORKS.map(w=>w.key.split('/')[0]))];
+ const pages=[['index.html',WORKS],['comunidades/index.html',[WORKS[0]]],...provinces.map(p=>[p+'/index.html',WORKS.filter(w=>w.key.startsWith(p+'/'))])];
  for(const town of towns){
    const works=matches(town,coords).map(x=>x.work);
    if(works.length)pages.push([routeOf(town)+'/index.html',works]);
@@ -47,9 +55,9 @@ test('produced pages and assets are intact and local links resolve',()=>{
    assert.deepEqual(fs.readFileSync('public'+work.image),source);
   }
  }
- assert(!fs.readFileSync('public/bizkaia/bilbao/index.html','utf8').includes('id="trabajos-reales"'));
+ assert(!fs.readFileSync('public/leon/leon/index.html','utf8').includes('id="trabajos-reales"'));
  assert.match(fs.readFileSync('public/guadalajara/guadalajara/index.html','utf8'),/id="tdt"/);
  assert.match(fs.readFileSync('public/index.html','utf8'),/href="\/madrid\/alcala-de-henares\/#trabajo-central-alcala"/);
  assert.match(fs.readFileSync('public/index.html','utf8'),/href="\/guadalajara\/guadalajara\/#trabajo-antena-guadalajara"/);
- assert.equal(pages.length,towns.filter(t=>matches(t,coords).length).length+4);
+ assert.equal(pages.length,towns.filter(t=>matches(t,coords).length).length+2+provinces.length);
 });

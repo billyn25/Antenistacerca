@@ -27,11 +27,53 @@ export const WORKS = [
     related: '#tdt',
     relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-ellipse-igorre',
+    key: 'bizkaia/igorre',
+    place: 'Igorre',
+    title: 'Instalación de antena Televés Ellipse',
+    image: '/assets/trabajos/igorre-antena-televes-ellipse.webp',
+    width: 865,
+    height: 1536,
+    edited: '2026-12-04',
+    alt: 'Antena Televés Ellipse montada sobre un mástil exterior en Igorre, Bizkaia',
+    summary: 'Instalación de una antena TDT Televés Ellipse en un mástil exterior.',
+    detail: 'La fotografía muestra la antena montada y el recorrido del cable junto al mástil. En una instalación de este tipo, la orientación depende del repetidor y de los obstáculos del entorno; conviene comprobar la calidad de recepción antes de dar por válida la instalación.',
+    related: '#tdt',
+    relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
+  {
+    id: 'trabajo-zenit-laguardia',
+    key: 'alava/laguardia',
+    place: 'Laguardia',
+    title: 'Instalación de dos antenas Zenit',
+    image: '/assets/trabajos/laguardia-dos-antenas-zenit.webp',
+    width: 865,
+    height: 1536,
+    edited: '2026-12-04',
+    alt: 'Dos antenas Zenit de televisión orientadas en direcciones distintas sobre un mástil en Laguardia, Álava',
+    summary: 'Instalación de dos antenas Zenit orientadas hacia repetidores diferentes.',
+    detail: 'Las dos antenas apuntan en direcciones distintas para captar emisiones de repetidores diferentes. No todas las viviendas necesitan dos antenas: antes de añadir una segunda hay que comprobar qué señales están disponibles y cómo se van a distribuir.',
+    related: '#tdt',
+    relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
+  {
+    id: 'trabajo-boss-zeberio',
+    key: 'bizkaia/zeberio',
+    place: 'Zeberio (Ceberio)',
+    title: 'Instalación de antena Televés BOSS',
+    image: '/assets/trabajos/zeberio-antena-televes-boss.webp',
+    width: 865, height: 1536, edited: '2026-12-04',
+    alt: 'Antena TDT Televés BOSS montada en mástil exterior con arbolado alrededor, en Zeberio, Bizkaia',
+    summary: 'Instalación de una antena Televés BOSS en un mástil exterior.',
+    detail: 'La fotografía muestra la antena montada en una zona con arbolado. Cuando hay obstáculos entre la vivienda y el repetidor, conviene valorar la recepción en el punto de montaje; no siempre es un problema del amplificador o del cableado.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v1.css">';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v2.css">';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
@@ -52,7 +94,7 @@ function card({work,km,local}, context, town) {
   const label = local ? 'Trabajo realizado en '+work.place :
     context==='near' ? 'Trabajo en '+work.place+' · a unos '+Math.max(1,Math.round(km))+' km de '+town.localidad : 'Trabajo real · '+work.place;
   return '<article class="ac-work-card" id="'+work.id+'">'+
-   '<a class="ac-work-photo" href="'+work.image+'" aria-label="Ver fotografía completa: '+esc(heading)+'"><img src="'+work.image+'" width="864" height="1536" loading="lazy" decoding="async" alt="'+esc(work.alt)+'"></a>'+
+   '<a class="ac-work-photo" href="'+work.image+'" aria-label="Ver fotografía completa: '+esc(heading)+'"><img src="'+work.image+'" width="'+(work.width||864)+'" height="'+(work.height||1536)+'" loading="lazy" decoding="async" alt="'+esc(work.alt)+'"></a>'+
    '<div class="ac-work-info"><span class="ac-work-tag">'+esc(label)+'</span><h3>'+esc(heading)+'</h3><p>'+esc(work.summary)+'</p>'+
    (local||context==='community'?'<p>'+esc(work.detail)+'</p>':'')+
    (local?'<a class="ac-work-link" href="'+work.related+'">'+esc(work.relatedLabel)+' <span aria-hidden="true">→</span></a>':
@@ -66,11 +108,11 @@ export function section(items,context,town) {
     context==='community'?'Un trabajo real en una antena colectiva':
     context==='province'?'Trabajos realizados en la provincia':
     hasLocal?'Trabajos realizados en '+town.localidad+(items.length>1?' y alrededores':''):'Trabajos reales cerca de '+town.localidad;
-  const intro=context==='home'?'Dos intervenciones de nuestros técnicos en el corredor del Henares, con fotografías de los equipos instalados.':
+  const intro=context==='home'?'Intervenciones de nuestros técnicos en distintas localidades, con fotografías de las antenas y equipos instalados.':
     context==='community'?'Una renovación de cabecera en una comunidad de vecinos de Alcalá de Henares.':
     context==='province'?'Fotografías de intervenciones realizadas en localidades de esta provincia.':
     hasLocal?'Fotografías de intervenciones realizadas, con el municipio indicado en cada caso.':'Intervenciones en localidades próximas, con la ubicación real de cada trabajo.';
-  return '<section class="ac-works" id="trabajos-reales"><div class="wrap"><h2>'+esc(title)+'</h2><p class="ac-works-intro">'+esc(intro)+'</p><div class="ac-works-grid'+(items.length===1?' ac-works-single':'')+'">'+items.map(x=>card(x,context,town)).join('')+'</div>'+
+  return '<section class="ac-works'+(context==='home'?' ac-works-home':'')+'" id="trabajos-reales"><div class="wrap"><h2>'+esc(title)+'</h2><p class="ac-works-intro">'+esc(intro)+'</p><div class="ac-works-grid'+(items.length===1?' ac-works-single':'')+'">'+items.map(x=>card(x,context,town)).join('')+'</div>'+
     (context==='near'&&items.some(x=>!x.local)?'<p class="ac-work-distance">Distancias aproximadas en línea recta entre los puntos de referencia municipales.</p>':'')+
     '</div></section>';
 }
@@ -90,14 +132,14 @@ export function insertWorks(html, block, context) {
   assert(intro,'Provincia sin título principal');
   return html.replace('</head>',STYLE+'</head>').replace(intro[0],intro[0]+block);
 }
-export function updateDates(root,changed) {
+export function updateDates(root,changed,edited=EDITED) {
  const dir=path.join(root,'sitemaps');
  const files=[path.join(root,'sitemap.xml'),...(fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>f.endsWith('.xml')).map(f=>path.join(dir,f)):[])];
  const dates=new Set(changed.map(p=>DOMAIN+'/'+(p==='index.html'?'':p.replace(/index\.html$/,''))));
  for(const file of files)if(fs.existsSync(file)){
    let xml=fs.readFileSync(file,'utf8');const out=xml.replace(/(<url>\s*<loc>)([^<]+)(<\/loc>)(?:\s*<lastmod>([^<]*)<\/lastmod>)?/g,(all,a,url,b,old)=>{
-     if(!dates.has(url)||old&&old>=EDITED)return all;
-     return a+url+b+'<lastmod>'+EDITED+'</lastmod>';
+     if(!dates.has(url)||old&&old>=edited)return all;
+     return a+url+b+'<lastmod>'+edited+'</lastmod>';
    });
    if(out!==xml)fs.writeFileSync(file,out);
  }
@@ -109,22 +151,24 @@ export function applyRealWorks(root='public'){
     assert(coords[w.key]&&towns.some(t=>routeOf(t)===w.key),'Municipio original inexistente: '+w.key);
     assert(fs.statSync(path.join(root,w.image.slice(1))).size>0,'Fotografía no publicada: '+w.image);
   }
-  const changed=[];
+  const changed=[]; const dates=new Map();
   const add=(file,items,context,town)=>{
     const full=path.join(root,file);const block=section(items,context,town);
     const h=fs.readFileSync(full,'utf8');const out=insertWorks(h,block,context);
     assert.equal(out.replace(STYLE,'').replace(block,''),h,'Se modificó contenido existente');
     fs.writeFileSync(full,out);changed.push(file);
+    dates.set(file,items.map(x=>x.work.edited||EDITED).sort().at(-1));
   };
   const all=WORKS.map(work=>({work,local:false}));
-  add('index.html',all,'home');
-  add('comunidades/index.html',[all[0]],'community');
-  for(const province of ['madrid','guadalajara'])add(province+'/index.html',all.filter(x=>x.work.key.startsWith(province+'/')),'province');
+  add('index.html',[...all].sort((a,b)=>(b.work.edited||EDITED).localeCompare(a.work.edited||EDITED)),'home');
+  add('comunidades/index.html',all.filter(x=>x.work.id==='trabajo-central-alcala'),'community');
+  const provinces=[...new Set(WORKS.map(w=>w.key.split('/')[0]))];
+  for(const province of provinces)add(province+'/index.html',all.filter(x=>x.work.key.startsWith(province+'/')),'province');
   for(const town of towns){
     const items=matches(town,coords);
     if(items.length)add(routeOf(town)+'/index.html',items,'near',town);
   }
-  updateDates(root,changed);
-  console.log('TRABAJOS REALES OK: '+changed.length+' páginas, '+(changed.length-4)+' municipios; imágenes auténticas en los lugares correctos.');
+  for(const date of new Set(dates.values()))updateDates(root,changed.filter(file=>dates.get(file)===date),date);
+  console.log('TRABAJOS REALES OK: '+changed.length+' páginas, '+(changed.length-2-provinces.length)+' municipios; imágenes auténticas en los lugares correctos.');
   return changed;
 }
