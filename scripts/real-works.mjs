@@ -69,11 +69,23 @@ export const WORKS = [
     detail: 'La fotografía muestra la antena montada en una zona con arbolado. Cuando hay obstáculos entre la vivienda y el repetidor, conviene valorar la recepción en el punto de montaje; no siempre es un problema del amplificador o del cableado.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-rover-micro-hondarribia',
+    key: 'gipuzkoa/hondarribia',
+    place: 'Hondarribia',
+    title: 'Antena Rover Micro orientada a Jaizkibel',
+    image: '/assets/trabajos/hondarribia-antena-rover-micro.webp',
+    width: 865, height: 1536, edited: '2026-12-04',
+    alt: 'Antena compacta Rover Micro montada sobre cubierta y orientada hacia Jaizkibel, Hondarribia, Gipuzkoa',
+    summary: 'Instalación de antena compacta Rover Micro para recibir la TDT del repetidor de Jaizkibel.',
+    detail: 'Una antena compacta puede ser útil cuando la recepción es favorable y hay espacio limitado. Su tamaño no garantiza la señal: la orientación y la calidad de cada múltiple deben comprobarse en el punto de captación y en las tomas de televisión.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v2.css">';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v3.css">';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
