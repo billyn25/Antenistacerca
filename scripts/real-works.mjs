@@ -144,6 +144,18 @@ export const WORKS = [
     detail: 'En una comunidad, una cabecera programable permite acondicionar las señales antes de distribuirlas a las viviendas. Si aparecen pixelaciones en varias plantas, conviene comprobar la recepción, la cabecera y la distribución antes de intervenir en las tomas individuales.',
     related: '/comunidades/', relatedLabel: 'Instalación y reparación de antenas colectivas',
   },
+  {
+    id: 'trabajo-dos-antenas-amurrio',
+    key: 'alava/amurrio',
+    place: 'Amurrio',
+    title: 'Instalación de dos antenas TDT',
+    image: '/assets/trabajos/amurrio-dos-antenas-tdt.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    alt: 'Dos antenas terrestres a distinta altura en un mástil sobre una cubierta de teja de Amurrio, Álava',
+    summary: 'Montaje de dos antenas de televisión terrestre, situadas a distinta altura en un mismo mástil en Amurrio.',
+    detail: 'En viviendas del valle de Ayala, la recepción puede variar según la ubicación y el relieve. Una instalación con dos antenas requiere comprobar qué señales recibe cada una y cómo llegan a las tomas; añadir una segunda antena no siempre mejora la recepción.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
