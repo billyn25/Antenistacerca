@@ -93,11 +93,23 @@ export const WORKS = [
     detail: 'A diferencia de una parabólica de televisión, Starlink proporciona acceso a internet. El emplazamiento debe tener una vista despejada del cielo, un soporte firme y un recorrido de cable adecuado. La viabilidad y el rendimiento dependen del entorno y del servicio contratado.',
     related: '#contacto', relatedLabel: 'Consultar instalación de Starlink',
   },
+  {
+    id: 'trabajo-tdt-saldana',
+    key: 'palencia/saldana',
+    place: 'Saldaña',
+    title: 'Reparación de antena TDT por humedad',
+    image: '/assets/trabajos/saldana-tdt-amplificador-humedad.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    alt: 'Antena TDT, amplificador de mástil y cableado exterior instalados en Saldaña, Palencia',
+    summary: 'La televisión no sintonizaba canales porque se había mojado el amplificador de mástil. Se instaló antena TDT, previo de mástil, fuente de alimentación y cableado nuevos.',
+    detail: 'Si tras la lluvia desaparecen todos los canales, una nueva búsqueda no soluciona un amplificador dañado por humedad. Conviene comprobar la alimentación y la calidad de señal antes y después de la amplificación, además de los conectores y el estado del coaxial. No manipules el equipo exterior ni subas al tejado.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v4.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v5.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
