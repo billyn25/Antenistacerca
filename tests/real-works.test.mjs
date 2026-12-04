@@ -22,6 +22,8 @@ test('case facts, genuine municipality and real distance',()=>{
  assert(matches(byKey.get('gipuzkoa/eibar'),coords).some(x=>x.work===WORKS[6]&&!x.local));
  assert(matches(byKey.get('madrid/torrejon-de-ardoz'),coords).some(x=>x.work===WORKS[9]&&x.local));
  assert(matches(byKey.get('bizkaia/markina-xemein'),coords).some(x=>x.work===WORKS[12]&&x.local));
+ assert(matches(byKey.get('cantabria/torrelavega'),coords).some(x=>x.work===WORKS[13]&&x.local));
+ assert(matches(byKey.get('cantabria/cartes'),coords).some(x=>x.work===WORKS[13]&&!x.local));
  assert(matches(byKey.get('bizkaia/berriatua'),coords).some(x=>x.work===WORKS[12]&&!x.local));
  assert(matches(byKey.get('alava/amurrio'),coords).some(x=>x.work===WORKS[11]&&x.local));
  assert(matches(byKey.get('alava/laudio-llodio'),coords).some(x=>x.work===WORKS[11]&&!x.local));
@@ -47,7 +49,7 @@ test('nearby cases explicitly distinguish location and link to municipal work, n
  assert.match(laguardia,/dos antenas Zenit orientadas hacia repetidores diferentes/);
  const fixture='<html><head><title>Original</title></head><body><main><section class="hero x"><h1>Título original</h1></section><section class="other">Contenido original</section></main></body></html>';
  const result=insertWorks(fixture,block,'near');
- assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v7.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>','').replace(block,''),fixture);
+ assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v8.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>','').replace(block,''),fixture);
  assert(result.indexOf('id="trabajos-reales"')>result.indexOf('Título original'));
  assert(result.indexOf('id="trabajos-reales"')<result.indexOf('Contenido original'));
 });

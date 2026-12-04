@@ -168,11 +168,23 @@ export const WORKS = [
     detail: 'Una instalación en un entorno de montaña y arbolado puede necesitar un ajuste cuidadoso de la recepción. Si la señal es débil o irregular, conviene valorar la antena, la pérdida del coaxial y el funcionamiento de la alimentación y el previo, no solo la potencia de amplificación.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-central-torrelavega',
+    key: 'cantabria/torrelavega',
+    place: 'Torrelavega',
+    title: 'Instalación y ajuste de central programable Rover Polar',
+    image: '/assets/trabajos/torrelavega-central-rover-polar.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    alt: 'Central programable Satélite Rover Polar y medidor de campo mostrando el espectro TDT en Torrelavega, Cantabria',
+    summary: 'Instalación y ajuste de una central programable Satélite Rover Polar en Torrelavega. La fotografía muestra la comprobación del espectro de televisión con medidor de campo.',
+    detail: 'La potencia por sí sola no garantiza una buena recepción: también hay que valorar la calidad de modulación (MER) y los errores de señal. Una central programable permite acondicionar los canales antes de distribuirlos, evitando amplificar indiscriminadamente toda la banda.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v7.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v8.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
