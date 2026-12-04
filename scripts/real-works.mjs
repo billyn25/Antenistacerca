@@ -216,6 +216,18 @@ export const WORKS = [
     detail: 'En una antena activa, la fuente alimenta el dipolo a través del cable coaxial. Si desaparecen canales de forma repentina, conviene revisar la alimentación y los conectores antes de sustituir la antena. En zonas con relieve, elegir la orientación según las mediciones de recepción es igualmente importante.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-previo-mojado-carranza',
+    key: 'bizkaia/karrantza',
+    place: 'Carranza (Karrantza)',
+    title: 'Diagnóstico de avería TDT por humedad en el previo de mástil',
+    image: '/assets/trabajos/karrantza-previo-mojado.webp',
+    width: 865, height: 1536, edited: '2026-12-04',
+    alt: 'Previo de mástil Televes abierto con gotas de agua y humedad en Carranza, Bizkaia',
+    summary: 'En una instalación de televisión de Carranza se detectó humedad en el amplificador de mástil, origen principal de los problemas de recepción de este caso.',
+    detail: 'Si varias televisiones pierden canales a la vez, sobre todo después de llover, el previo de mástil es uno de los primeros elementos que conviene comprobar. El agua puede deteriorar los contactos e interrumpir la alimentación o la amplificación. Antes de resintonizar o cambiar la antena, es recomendable que un técnico revise el equipo exterior, el estado de los conectores y el sellado de la instalación. No subas al tejado ni manipules el equipo mojado.',
+    related: '#tdt', relatedLabel: 'Diagnóstico y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
