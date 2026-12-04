@@ -204,11 +204,23 @@ export const WORKS = [
     detail: 'Si la televisión se pixela, el problema puede estar en la recepción, en la amplificación o en interferencias de la telefonía móvil. Un previo con filtro 5G ayuda a limitar señales ajenas a la TDT, pero es necesario medir la instalación para identificar la causa y elegir la amplificación adecuada.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-ellipse-valle-de-mena',
+    key: 'burgos/valle-de-mena',
+    place: 'Valle de Mena',
+    title: 'Instalación de antena Televes Ellipse con dipolo activo',
+    image: '/assets/trabajos/valle-de-mena-ellipse-activa.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    alt: 'Antena Televes Ellipse con dipolo activo montada sobre mástil en Valle de Mena, Burgos',
+    summary: 'Instalación de antena TDT Televes Ellipse con dipolo activo y fuente de alimentación Televes en Valle de Mena.',
+    detail: 'En una antena activa, la fuente alimenta el dipolo a través del cable coaxial. Si desaparecen canales de forma repentina, conviene revisar la alimentación y los conectores antes de sustituir la antena. En zonas con relieve, elegir la orientación según las mediciones de recepción es igualmente importante.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v9.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v10.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
