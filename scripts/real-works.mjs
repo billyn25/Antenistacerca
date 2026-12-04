@@ -180,6 +180,18 @@ export const WORKS = [
     detail: 'La potencia por sí sola no garantiza una buena recepción: también hay que valorar la calidad de modulación (MER) y los errores de señal. Una central programable permite acondicionar los canales antes de distribuirlos, evitando amplificar indiscriminadamente toda la banda.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-antenas-eneriz',
+    key: 'navarra/eneriz',
+    place: 'Enériz',
+    title: 'Instalación de antenas Televes Zenit y central AVANT 12',
+    image: '/assets/trabajos/eneriz-antenas-zenit-avant12.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    alt: 'Antena Televes Zenit instalada en el tejado de un chalet de Enériz, Navarra',
+    summary: 'Instalación de antenas Televes Zenit y sustitución de la central por una AVANT 12 en un chalet de Enériz con numerosas tomas de televisión.',
+    detail: 'En una vivienda con muchas tomas, cada ramal y repartidor introduce pérdidas distintas. La central programable permite ajustar los canales antes de distribuir la señal; conviene comprobar también las tomas más alejadas para evitar zonas de recepción deficiente o exceso de nivel.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
