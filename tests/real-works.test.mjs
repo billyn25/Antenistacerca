@@ -20,6 +20,8 @@ test('case facts, genuine municipality and real distance',()=>{
  assert(matches(byKey.get('gipuzkoa/irun'),coords).some(x=>x.work===WORKS[5]&&!x.local));
  assert(matches(byKey.get('gipuzkoa/elgoibar'),coords).some(x=>x.work===WORKS[6]&&x.local));
  assert(matches(byKey.get('gipuzkoa/eibar'),coords).some(x=>x.work===WORKS[6]&&!x.local));
+ assert(matches(byKey.get('madrid/torrejon-de-ardoz'),coords).some(x=>x.work===WORKS[9]&&x.local));
+ assert(matches(byKey.get('bizkaia/urduliz'),coords).some(x=>x.work===WORKS[10]&&x.local));
  assert(matches(byKey.get('bizkaia/karrantza'),coords).some(x=>x.work===WORKS[8]&&x.local));
  assert(matches(byKey.get('bizkaia/lanestosa'),coords).some(x=>x.work===WORKS[8]&&!x.local));
  assert(matches(byKey.get('palencia/saldana'),coords).some(x=>x.work===WORKS[7]&&x.local));
@@ -41,13 +43,13 @@ test('nearby cases explicitly distinguish location and link to municipal work, n
  assert.match(laguardia,/dos antenas Zenit orientadas hacia repetidores diferentes/);
  const fixture='<html><head><title>Original</title></head><body><main><section class="hero x"><h1>Título original</h1></section><section class="other">Contenido original</section></main></body></html>';
  const result=insertWorks(fixture,block,'near');
- assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v5.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>','').replace(block,''),fixture);
+ assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v6.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>','').replace(block,''),fixture);
  assert(result.indexOf('id="trabajos-reales"')>result.indexOf('Título original'));
  assert(result.indexOf('id="trabajos-reales"')<result.indexOf('Contenido original'));
 });
 test('produced pages and assets are intact and local links resolve',()=>{
  const provinces=[...new Set(WORKS.map(w=>w.key.split('/')[0]))];
- const pages=[['index.html',WORKS],['comunidades/index.html',[WORKS[0]]],...provinces.map(p=>[p+'/index.html',WORKS.filter(w=>w.key.startsWith(p+'/'))])];
+ const pages=[['index.html',WORKS],['comunidades/index.html',WORKS.filter(w=>w.community)],...provinces.map(p=>[p+'/index.html',WORKS.filter(w=>w.key.startsWith(p+'/'))])];
  for(const town of towns){
    const works=matches(town,coords).map(x=>x.work);
    if(works.length)pages.push([routeOf(town)+'/index.html',works]);

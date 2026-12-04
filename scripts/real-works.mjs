@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 export const WORKS = [
   {
     id: 'trabajo-central-alcala',
+    community: true,
     key: 'madrid/alcala-de-henares',
     place: 'Alcalá de Henares',
     title: 'Cambio de central de antena colectiva',
@@ -117,11 +118,37 @@ export const WORKS = [
     detail: 'En un valle con laderas y viviendas dispersas, la recepción puede variar entre casas próximas. Antes de decidir la orientación o la altura de la antena, es importante medir la señal en el emplazamiento y revisar la estabilidad de los soportes y el cableado exterior.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-central-torrejon',
+    key: 'madrid/torrejon-de-ardoz',
+    place: 'Torrejón de Ardoz',
+    title: 'Instalación de central programable Rover Polar',
+    image: '/assets/trabajos/torrejon-ardoz-central-rover-polar.webp',
+    width: 865, height: 1536, edited: '2026-12-04',
+    community: true,
+    alt: 'Central programable Rover Polar conectada a la red de antena colectiva en Torrejón de Ardoz',
+    summary: 'Instalación de una central programable Rover Polar en una comunidad de vecinos. Más de 40 vecinos recuperaron una recepción de televisión de calidad.',
+    detail: 'Cuando una incidencia afecta a numerosas viviendas, revisar la cabecera colectiva permite distinguir un fallo de distribución común de las averías individuales. La central programable permite ajustar los canales que se distribuyen al edificio.',
+    related: '/comunidades/', relatedLabel: 'Instalación y reparación de antenas colectivas',
+  },
+  {
+    id: 'trabajo-central-urduliz',
+    key: 'bizkaia/urduliz',
+    place: 'Urduliz',
+    title: 'Instalación de central programable Rover Polar',
+    image: '/assets/trabajos/urduliz-central-rover-polar.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    community: true,
+    alt: 'Central programable Rover Polar conectada a la red de antena colectiva en Urduliz',
+    summary: 'Instalación de una central programable Rover Polar para la antena colectiva de una comunidad de vecinos.',
+    detail: 'En una comunidad, una cabecera programable permite acondicionar las señales antes de distribuirlas a las viviendas. Si aparecen pixelaciones en varias plantas, conviene comprobar la recepción, la cabecera y la distribución antes de intervenir en las tomas individuales.',
+    related: '/comunidades/', relatedLabel: 'Instalación y reparación de antenas colectivas',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v5.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v6.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
@@ -153,11 +180,11 @@ export function section(items,context,town) {
   if(!items.length)return '';
   const hasLocal=items.some(x=>x.local);
   const title=context==='home'?'Trabajos reales de Antenista Cerca':
-    context==='community'?'Un trabajo real en una antena colectiva':
+    context==='community'?'Trabajos reales en antenas colectivas':
     context==='province'?'Trabajos realizados en la provincia':
     hasLocal?'Trabajos realizados en '+town.localidad+(items.length>1?' y alrededores':''):'Trabajos reales cerca de '+town.localidad;
   const intro=context==='home'?'Intervenciones de nuestros técnicos en distintas localidades, con fotografías de las antenas y equipos instalados.':
-    context==='community'?'Una renovación de cabecera en una comunidad de vecinos de Alcalá de Henares.':
+    context==='community'?'Instalaciones y renovaciones de cabecera en comunidades de vecinos de Madrid y Bizkaia, con equipos y fotografías de los trabajos realizados.':
     context==='province'?'Fotografías de intervenciones realizadas en localidades de esta provincia.':
     hasLocal?'Fotografías de intervenciones realizadas, con el municipio indicado en cada caso.':'Intervenciones en localidades próximas, con la ubicación real de cada trabajo.';
   return '<section class="ac-works'+(context==='home'?' ac-works-home ac-works-count-'+items.length:'')+'" id="trabajos-reales"><div class="wrap"><h2>'+esc(title)+'</h2><p class="ac-works-intro">'+esc(intro)+'</p><div class="ac-works-grid'+(items.length===1?' ac-works-single':'')+'">'+items.map(x=>card(x,context,town)).join('')+'</div>'+
@@ -209,7 +236,7 @@ export function applyRealWorks(root='public'){
   };
   const all=WORKS.map(work=>({work,local:false}));
   add('index.html',[...all].sort((a,b)=>(b.work.edited||EDITED).localeCompare(a.work.edited||EDITED)),'home');
-  add('comunidades/index.html',all.filter(x=>x.work.id==='trabajo-central-alcala'),'community');
+  add('comunidades/index.html',all.filter(x=>x.work.community),'community');
   const provinces=[...new Set(WORKS.map(w=>w.key.split('/')[0]))];
   for(const province of provinces)add(province+'/index.html',all.filter(x=>x.work.key.startsWith(province+'/')),'province');
   for(const town of towns){
