@@ -20,6 +20,8 @@ test('case facts, genuine municipality and real distance',()=>{
  assert(matches(byKey.get('gipuzkoa/irun'),coords).some(x=>x.work===WORKS[5]&&!x.local));
  assert(matches(byKey.get('gipuzkoa/elgoibar'),coords).some(x=>x.work===WORKS[6]&&x.local));
  assert(matches(byKey.get('gipuzkoa/eibar'),coords).some(x=>x.work===WORKS[6]&&!x.local));
+ assert(matches(byKey.get('bizkaia/karrantza'),coords).some(x=>x.work===WORKS[8]&&x.local));
+ assert(matches(byKey.get('bizkaia/lanestosa'),coords).some(x=>x.work===WORKS[8]&&!x.local));
  assert(matches(byKey.get('palencia/saldana'),coords).some(x=>x.work===WORKS[7]&&x.local));
  assert(matches(byKey.get('palencia/villaluenga-de-la-vega'),coords).some(x=>x.work===WORKS[7]&&!x.local));
  for(const [key,work] of [['bizkaia/lemoa',WORKS[2]],['bizkaia/amorebieta-etxano',WORKS[2]],['alava/elciego',WORKS[3]],['la-rioja/logrono',WORKS[3]]])assert(matches(byKey.get(key),coords).some(x=>x.work===work&&!x.local),key);

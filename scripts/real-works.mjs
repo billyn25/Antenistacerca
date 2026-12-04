@@ -105,6 +105,18 @@ export const WORKS = [
     detail: 'Si tras la lluvia desaparecen todos los canales, una nueva búsqueda no soluciona un amplificador dañado por humedad. Conviene comprobar la alimentación y la calidad de señal antes y después de la amplificación, además de los conectores y el estado del coaxial. No manipules el equipo exterior ni subas al tejado.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-antena-carranza',
+    key: 'bizkaia/karrantza',
+    place: 'Carranza (Karrantza)',
+    title: 'Instalación de antena TDT',
+    image: '/assets/trabajos/karrantza-instalacion-antena-tdt.webp',
+    width: 865, height: 1536, edited: '2026-12-04',
+    alt: 'Antena terrestre instalada sobre mástil y torreta en un tejado del valle de Carranza, Bizkaia',
+    summary: 'Instalación de una antena TDT en una vivienda de Carranza, con montaje sobre el mástil de la cubierta.',
+    detail: 'En un valle con laderas y viviendas dispersas, la recepción puede variar entre casas próximas. Antes de decidir la orientación o la altura de la antena, es importante medir la señal en el emplazamiento y revisar la estabilidad de los soportes y el cableado exterior.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
