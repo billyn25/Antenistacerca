@@ -192,11 +192,23 @@ export const WORKS = [
     detail: 'En una vivienda con muchas tomas, cada ramal y repartidor introduce pérdidas distintas. La central programable permite ajustar los canales antes de distribuir la señal; conviene comprobar también las tomas más alejadas para evitar zonas de recepción deficiente o exceso de nivel.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-antena-ribadesella',
+    key: 'asturias/ribadesella',
+    place: 'Ribadesella',
+    title: 'Instalación de antena Zenit y previo Televes con filtro 5G',
+    image: '/assets/trabajos/ribadesella-zenit-previo-5g.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    alt: 'Antena Televes Zenit sobre mástil con amplificador exterior en Ribadesella, Asturias',
+    summary: 'Instalación de una antena Zenit con previo de mástil Televes con filtro 5G en Ribadesella.',
+    detail: 'Si la televisión se pixela, el problema puede estar en la recepción, en la amplificación o en interferencias de la telefonía móvil. Un previo con filtro 5G ayuda a limitar señales ajenas a la TDT, pero es necesario medir la instalación para identificar la causa y elegir la amplificación adecuada.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v8.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v9.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
