@@ -156,11 +156,23 @@ export const WORKS = [
     detail: 'En viviendas del valle de Ayala, la recepción puede variar según la ubicación y el relieve. Una instalación con dos antenas requiere comprobar qué señales recibe cada una y cómo llegan a las tomas; añadir una segunda antena no siempre mejora la recepción.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-renovacion-tdt-markina',
+    key: 'bizkaia/markina-xemein',
+    place: 'Markina-Xemein',
+    title: 'Renovación de antena TDT y amplificación',
+    image: '/assets/trabajos/markina-xemein-renovacion-tdt.webp',
+    width: 864, height: 1536, edited: '2026-12-04',
+    alt: 'Antena TDT y previo de mástil con cableado exterior en una vivienda de Markina-Xemein, Bizkaia',
+    summary: 'Sustitución de la antena TDT, el cable coaxial, el previo de mástil y la fuente de alimentación en Markina-Xemein.',
+    detail: 'Una instalación en un entorno de montaña y arbolado puede necesitar un ajuste cuidadoso de la recepción. Si la señal es débil o irregular, conviene valorar la antena, la pérdida del coaxial y el funcionamiento de la alimentación y el previo, no solo la potencia de amplificación.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v6.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v7.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
