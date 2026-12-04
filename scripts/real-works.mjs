@@ -81,11 +81,23 @@ export const WORKS = [
     detail: 'Una antena compacta puede ser útil cuando la recepción es favorable y hay espacio limitado. Su tamaño no garantiza la señal: la orientación y la calidad de cada múltiple deben comprobarse en el punto de captación y en las tomas de televisión.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-starlink-elgoibar',
+    key: 'gipuzkoa/elgoibar',
+    place: 'Elgoibar',
+    title: 'Instalación de antena Starlink',
+    image: '/assets/trabajos/elgoibar-instalacion-starlink.webp',
+    width: 865, height: 1536, edited: '2026-12-04',
+    alt: 'Antena Starlink instalada en un mástil con soporte de pared en Elgoibar, Gipuzkoa',
+    summary: 'Montaje de antena Starlink para conexión a internet por satélite.',
+    detail: 'A diferencia de una parabólica de televisión, Starlink proporciona acceso a internet. El emplazamiento debe tener una vista despejada del cielo, un soporte firme y un recorrido de cable adecuado. La viabilidad y el rendimiento dependen del entorno y del servicio contratado.',
+    related: '#contacto', relatedLabel: 'Consultar instalación de Starlink',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v3.css">';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v4.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
@@ -106,7 +118,7 @@ function card({work,km,local}, context, town) {
   const label = local ? 'Trabajo realizado en '+work.place :
     context==='near' ? 'Trabajo en '+work.place+' · a unos '+Math.max(1,Math.round(km))+' km de '+town.localidad : 'Trabajo real · '+work.place;
   return '<article class="ac-work-card" id="'+work.id+'">'+
-   '<a class="ac-work-photo" href="'+work.image+'" aria-label="Ver fotografía completa: '+esc(heading)+'"><img src="'+work.image+'" width="'+(work.width||864)+'" height="'+(work.height||1536)+'" loading="lazy" decoding="async" alt="'+esc(work.alt)+'"></a>'+
+   '<a class="ac-work-photo" aria-haspopup="dialog" href="'+work.image+'" aria-label="Ver fotografía completa: '+esc(heading)+'"><img src="'+work.image+'" width="'+(work.width||864)+'" height="'+(work.height||1536)+'" loading="lazy" decoding="async" alt="'+esc(work.alt)+'"></a>'+
    '<div class="ac-work-info"><span class="ac-work-tag">'+esc(label)+'</span><h3>'+esc(heading)+'</h3><p>'+esc(work.summary)+'</p>'+
    (local||context==='community'?'<p>'+esc(work.detail)+'</p>':'')+
    (local?'<a class="ac-work-link" href="'+work.related+'">'+esc(work.relatedLabel)+' <span aria-hidden="true">→</span></a>':
@@ -124,7 +136,7 @@ export function section(items,context,town) {
     context==='community'?'Una renovación de cabecera en una comunidad de vecinos de Alcalá de Henares.':
     context==='province'?'Fotografías de intervenciones realizadas en localidades de esta provincia.':
     hasLocal?'Fotografías de intervenciones realizadas, con el municipio indicado en cada caso.':'Intervenciones en localidades próximas, con la ubicación real de cada trabajo.';
-  return '<section class="ac-works'+(context==='home'?' ac-works-home':'')+'" id="trabajos-reales"><div class="wrap"><h2>'+esc(title)+'</h2><p class="ac-works-intro">'+esc(intro)+'</p><div class="ac-works-grid'+(items.length===1?' ac-works-single':'')+'">'+items.map(x=>card(x,context,town)).join('')+'</div>'+
+  return '<section class="ac-works'+(context==='home'?' ac-works-home ac-works-count-'+items.length:'')+'" id="trabajos-reales"><div class="wrap"><h2>'+esc(title)+'</h2><p class="ac-works-intro">'+esc(intro)+'</p><div class="ac-works-grid'+(items.length===1?' ac-works-single':'')+'">'+items.map(x=>card(x,context,town)).join('')+'</div>'+
     (context==='near'&&items.some(x=>!x.local)?'<p class="ac-work-distance">Distancias aproximadas en línea recta entre los puntos de referencia municipales.</p>':'')+
     '</div></section>';
 }

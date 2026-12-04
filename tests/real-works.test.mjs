@@ -18,6 +18,8 @@ test('case facts, genuine municipality and real distance',()=>{
  assert(matches(byKey.get('bizkaia/zeberio'),coords).some(x=>x.work===WORKS[4]&&x.local));
  assert(matches(byKey.get('gipuzkoa/hondarribia'),coords).some(x=>x.work===WORKS[5]&&x.local));
  assert(matches(byKey.get('gipuzkoa/irun'),coords).some(x=>x.work===WORKS[5]&&!x.local));
+ assert(matches(byKey.get('gipuzkoa/elgoibar'),coords).some(x=>x.work===WORKS[6]&&x.local));
+ assert(matches(byKey.get('gipuzkoa/eibar'),coords).some(x=>x.work===WORKS[6]&&!x.local));
  for(const [key,work] of [['bizkaia/lemoa',WORKS[2]],['bizkaia/amorebieta-etxano',WORKS[2]],['alava/elciego',WORKS[3]],['la-rioja/logrono',WORKS[3]]])assert(matches(byKey.get(key),coords).some(x=>x.work===work&&!x.local),key);
 });
 test('nearby cases explicitly distinguish location and link to municipal work, not false local claims',()=>{
@@ -35,7 +37,7 @@ test('nearby cases explicitly distinguish location and link to municipal work, n
  assert.match(laguardia,/dos antenas Zenit orientadas hacia repetidores diferentes/);
  const fixture='<html><head><title>Original</title></head><body><main><section class="hero x"><h1>Título original</h1></section><section class="other">Contenido original</section></main></body></html>';
  const result=insertWorks(fixture,block,'near');
- assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v3.css">','').replace(block,''),fixture);
+ assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v4.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>','').replace(block,''),fixture);
  assert(result.indexOf('id="trabajos-reales"')>result.indexOf('Título original'));
  assert(result.indexOf('id="trabajos-reales"')<result.indexOf('Contenido original'));
 });
@@ -50,6 +52,7 @@ test('produced pages and assets are intact and local links resolve',()=>{
   const html=fs.readFileSync('public/'+name,'utf8');
   assert.equal((html.match(/id="trabajos-reales"/g)||[]).length,1,name);
   assert.equal((html.match(/id="ac-works-style"/g)||[]).length,1,name);
+  assert.equal((html.match(/trabajos-lightbox-v1.js/g)||[]).length,1,name);
   for(const work of works){
    assert(html.includes('id="'+work.id+'"'),name+' '+work.id);
    assert(html.includes('src="'+work.image+'"'),name+' '+work.image);
