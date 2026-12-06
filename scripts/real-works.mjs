@@ -228,11 +228,23 @@ export const WORKS = [
     detail: 'Si varias televisiones pierden canales a la vez, sobre todo después de llover, el previo de mástil es uno de los primeros elementos que conviene comprobar. El agua puede deteriorar los contactos e interrumpir la alimentación o la amplificación. Antes de resintonizar o cambiar la antena, es recomendable que un técnico revise el equipo exterior, el estado de los conectores y el sellado de la instalación. No subas al tejado ni manipules el equipo mojado.',
     related: '#tdt', relatedLabel: 'Diagnóstico y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-ellipse-ruilobuca',
+    key: 'cantabria/ruiloba',
+    place: 'Ruilobuca (Ruiloba)',
+    title: 'Instalación de una nueva antena Televes Ellipse',
+    image: '/assets/trabajos/ruilobuca-ellipse-televes.webp',
+    width: 864, height: 1536, edited: '2026-12-06',
+    alt: 'Nueva antena Televes Ellipse instalada sobre mástil en Ruilobuca, Ruiloba, Cantabria',
+    summary: 'Instalación de una nueva antena de televisión TDT Televes Ellipse en Ruilobuca, localidad del municipio de Ruiloba.',
+    detail: 'En viviendas próximas a zonas arboladas, la ubicación de la antena y las condiciones del entorno pueden influir en la recepción. Conviene comprobar la calidad de señal desde el punto de montaje antes de elegir la orientación y evitar amplificar innecesariamente una señal que ya llega correctamente.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v10.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v11.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
