@@ -6,7 +6,8 @@
     "operators": "https://television.digital.gob.es/television-digital/tdt/canales-tdt",
     "rtve_uhd": "https://www.rtve.es/rtve/20261005/rtve-prepara-nueva-etapa-tdt-2-ultra-alta-definicion-rne-accesible/17254282.shtml",
     "changes": "https://television.digital.gob.es/atencion-a-la-ciudadania/notas-prensa/tdt/guia-facil-para-la-resintonizacion-de-la-tdt--todos-los-cambios-",
-    "resolution": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16750"
+    "resolution": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16750",
+    "complete_groups": "https://www.fenitel.es/nueva-tdt-uhd/"
   },
   "muxes": {
     "RGE1": {
@@ -14,7 +15,8 @@
         "La 1 HD",
         "La 2 HD",
         "24h HD",
-        "Clan HD"
+        "Clan HD",
+        "Teledeporte HD"
       ],
       "change": "Clan se incorpora a RGE1 desde el 3 de noviembre de 2026."
     },
@@ -58,6 +60,9 @@
     },
     "MPE4": {
       "examples": [
+        "Boing HD",
+        "Energy HD",
+        "Mega HD",
         "TRECE HD"
       ],
       "change": ""
@@ -71,5 +76,6 @@
       ],
       "change": "Desde el 5 de noviembre de 2026, MPE5 incorpora DKISS y La Séptima; Atreseries pasa a MPE2 y Be Mad a MPE3."
     }
-  }
+  },
+  "completed_reviewed": "2026-12-09"
 }

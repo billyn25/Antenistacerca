@@ -1,3 +1,4 @@
+import {applyHenaresGuide} from './henares-guide.mjs';
 import {applyHomeContactCleanup} from './home-contact-cleanup.mjs';
 import {applyCommunity} from './communities-page.mjs';
 import {applyRealWorks} from './real-works.mjs';
@@ -62,6 +63,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
   applyGuadalajara('public');
   applyPartnerNavigation('public');
   applyHomeContactCleanup('public');
+  applyHenaresGuide('public');
+  const henaresTests=spawnSync(process.execPath,['--test','tests/henares-guide.test.mjs'],{stdio:'inherit'});if(henaresTests.error)throw henaresTests.error;if(henaresTests.status!==0)process.exit(henaresTests.status||1);
   const partners=spawnSync(process.execPath,['--test','tests/partner-navigation.test.mjs','tests/home-contact-cleanup.test.mjs'],{stdio:'inherit'});if(partners.error)throw partners.error;if(partners.status!==0)process.exit(partners.status||1);
   const guadalajaraTests=spawnSync(process.execPath,['--test','tests/guadalajara-focus.test.mjs'],{stdio:'inherit'});if(guadalajaraTests.error)throw guadalajaraTests.error;if(guadalajaraTests.status!==0)process.exit(guadalajaraTests.status||1);
   const workTests=spawnSync(process.execPath,['--test','tests/real-works.test.mjs'],{stdio:'inherit'});if(workTests.error)throw workTests.error;if(workTests.status!==0)process.exit(workTests.status||1);

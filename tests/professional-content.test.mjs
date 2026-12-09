@@ -3,7 +3,7 @@ import path from 'node:path';
 import os from 'node:os';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {RF,TV,keyOf,plan,frequencies,updateSitemapDates} from '../professional-content.mjs';
+import {RF,TV,keyOf,plan,frequencies,updateSitemapDates,programmeDate} from '../professional-content.mjs';
 import {families} from '../content/professional-services.mjs';
 const towns=JSON.parse(fs.readFileSync('src/localidades.json','utf8'));
 test('asignación TDT completa y única; las áreas cruzan límites provinciales',()=>{
@@ -16,7 +16,7 @@ test('asignación TDT completa y única; las áreas cruzan límites provinciales
 });
 
 test('TDT actualizada: los traslados de noviembre no mantienen cadenas en el múltiple anterior',()=>{
- const expected={'Clan HD':'RGE1','Atreseries HD':'MPE2','Be Mad HD':'MPE3','DKISS HD':'MPE5','La Séptima HD':'MPE5'};
+ const expected={'Clan HD':'RGE1','Teledeporte HD':'RGE1','Boing HD':'MPE4','Energy HD':'MPE4','Mega HD':'MPE4','TRECE HD':'MPE4','Atreseries HD':'MPE2','Be Mad HD':'MPE3','DKISS HD':'MPE5','La Séptima HD':'MPE5'};
  for(const [channel,mux] of Object.entries(expected)){
   const matches=Object.entries(TV.muxes).filter(([,group])=>group.examples.includes(channel)).map(([key])=>key);
   assert.deepEqual(matches,[mux],channel);
@@ -55,15 +55,15 @@ test('TDT actualizada: lastmod distingue la edición de cadenas, conserva fechas
  try{
   fs.mkdirSync(path.dirname(child));
   fs.writeFileSync(main,'<urlset>'+url(base,'2026-10-21')+url(town)+url(base+'pagina-no-editada/','2026-10-01')+'</urlset>');
-  fs.writeFileSync(child,'<urlset>'+url(province,'2026-10-21')+url(newerTown,'2026-11-20T09:00:00+01:00')+'</urlset>');
+  fs.writeFileSync(child,'<urlset>'+url(province,'2026-10-21')+url(newerTown,'2026-12-10T09:00:00+01:00')+'</urlset>');
   updateSitemapDates(root);
   const firstMain=fs.readFileSync(main,'utf8');
   const firstChild=fs.readFileSync(child,'utf8');
   assert.ok(firstMain.includes(url(base,'2026-10-21')));
-  assert.ok(firstMain.includes(url(town,TV.reviewed)));
+  assert.ok(firstMain.includes(url(town,programmeDate(towns[0]))));
   assert.ok(firstMain.includes(url(base+'pagina-no-editada/','2026-10-01')));
-  assert.ok(firstChild.includes(url(province,TV.reviewed)));
-  assert.ok(firstChild.includes(url(newerTown,'2026-11-20T09:00:00+01:00')));
+  assert.ok(firstChild.includes(url(province,TV.completed_reviewed)));
+  assert.ok(firstChild.includes(url(newerTown,'2026-12-10T09:00:00+01:00')));
   updateSitemapDates(root);
   assert.equal(fs.readFileSync(main,'utf8'),firstMain);
   assert.equal(fs.readFileSync(child,'utf8'),firstChild);
@@ -80,4 +80,4 @@ test('obra nueva identifica competencia profesional y las fuentes existen en la 
 
 test('ilustración local disponible y sin dependencias de imágenes externas',()=>{const s=fs.readFileSync('public/assets/soluciones-profesionales.svg','utf8');assert.ok(s.includes('viewBox="0 0 640 320"'));assert.ok(!/https?:\/\/(?!www.w3.org)/.test(s));});
 
-test('sitemap con fecha editorial real para páginas ampliadas',()=>{const xml=fs.readFileSync(fs.existsSync('public/sitemaps/sitemap-bizkaia.xml')?'public/sitemaps/sitemap-bizkaia.xml':'public/sitemap.xml','utf8');assert.ok(xml.includes('<loc>https://antenistacerca.es/bizkaia/bilbao/</loc><lastmod>'+TV.reviewed+'</lastmod>'));});
+test('sitemap con fecha editorial real para páginas ampliadas',()=>{const xml=fs.readFileSync(fs.existsSync('public/sitemaps/sitemap-bizkaia.xml')?'public/sitemaps/sitemap-bizkaia.xml':'public/sitemap.xml','utf8');assert.ok(xml.includes('<loc>https://antenistacerca.es/bizkaia/bilbao/</loc><lastmod>'+programmeDate(towns.find(d=>keyOf(d)==='bizkaia/bilbao'))+'</lastmod>'));});

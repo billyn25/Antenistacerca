@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import localidades from './src/localidades.json' with { type: 'json' };
 import {madridDistricts} from './src/madrid-districts.mjs';
+import {guideRoute} from './content/henares-guide.mjs';
 import services from './content/madrid-services.json' with {type:'json'};
 
 const ROOT='public';
@@ -15,7 +16,7 @@ const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirector
 if(!fs.existsSync(ROOT)) throw new Error('CRAWL: falta public/');
 const htmlFiles=walk(ROOT).filter(f=>f.endsWith('.html'));
 const provinceSlugs=[...new Set(localidades.map(x=>x.provinciaSlug))].sort((a,b)=>a.localeCompare(b,'es'));
-const expectedCount=localidades.length+madridDistricts.length+provinceSlugs.length+serviceUrls.length+1+(finalOutput?1:0);
+const expectedCount=localidades.length+madridDistricts.length+provinceSlugs.length+serviceUrls.length+1+(finalOutput?2:0);
 
 if(localidades.length<1000) errors.push(`dataset demasiado pequeño para producción: ${localidades.length} localidades`);
 if(htmlFiles.length!==expectedCount) errors.push(`HTML=${htmlFiles.length}; esperados=${expectedCount}`);
@@ -74,7 +75,7 @@ else {
   if(fs.existsSync(coreFile)){
     const core=fs.readFileSync(coreFile,'utf8');
     const urls=[...core.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-    const expectedCore=finalOutput?[`${DOMAIN}/`,`${DOMAIN}/comunidades/`]:[`${DOMAIN}/`];
+    const expectedCore=finalOutput?[`${DOMAIN}/`,`${DOMAIN}/comunidades/`,`${DOMAIN}${guideRoute}`]:[`${DOMAIN}/`];
     if(urls.length!==expectedCore.length||expectedCore.some(u=>!urls.includes(u))) errors.push('sitemap-core.xml: URLs principales incorrectas');
   }
 
