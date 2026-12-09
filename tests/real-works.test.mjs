@@ -43,6 +43,20 @@ test('case facts, genuine municipality and real distance',()=>{
  assert(matches(byKey.get('palencia/villaluenga-de-la-vega'),coords).some(x=>x.work===WORKS[7]&&!x.local));
  for(const [key,work] of [['bizkaia/lemoa',WORKS[2]],['bizkaia/amorebieta-etxano',WORKS[2]],['alava/elciego',WORKS[3]],['la-rioja/logrono',WORKS[3]]])assert(matches(byKey.get(key),coords).some(x=>x.work===work&&!x.local),key);
 });
+test('residencia de Santa María la Real de Nieva: ubicación auténtica y sin atribución a otras localidades',()=>{
+ const work=WORKS.find(w=>w.id==='trabajo-central-rover-nieva');
+ assert.equal(work.key,'segovia/santa-maria-la-real-de-nieva');
+ assert.match(work.summary,/Rover Polar SAT.*residencia de mayores.*problema eléctrico/);
+ assert(!work.community,'La residencia no es una comunidad de vecinos');
+ const actual=byKey.get(work.key),nearby=byKey.get('segovia/nieva'),far=byKey.get('segovia/cuellar');
+ assert(matches(actual,coords).some(m=>m.work===work&&m.local));
+ assert(matches(nearby,coords).some(m=>m.work===work&&!m.local));
+ assert(!matches(far,coords).some(m=>m.work===work));
+ const block=section(matches(nearby,coords),'near',nearby);
+ assert.match(block,/Trabajo en Santa María la Real de Nieva · a unos 2 km de Nieva/);
+ assert.match(block,/href="\/segovia\/santa-maria-la-real-de-nieva\/#trabajo-central-rover-nieva"/);
+ assert.doesNotMatch(block,/Trabajo realizado en Nieva/);
+});
 test('nearby cases explicitly distinguish location and link to municipal work, not false local claims',()=>{
  const town=byKey.get('guadalajara/marchamalo');
  const block=section(matches(town,coords),'near',town);
@@ -58,12 +72,14 @@ test('nearby cases explicitly distinguish location and link to municipal work, n
  assert.match(laguardia,/dos antenas Zenit orientadas hacia repetidores diferentes/);
  const fixture='<html><head><title>Original</title></head><body><main><section class="hero x"><h1>Título original</h1></section><section class="other">Contenido original</section></main></body></html>';
  const result=insertWorks(fixture,block,'near');
- assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v11.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>','').replace(block,''),fixture);
+ assert.equal(result.replace('<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v12.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>','').replace(block,''),fixture);
  assert(result.indexOf('id="trabajos-reales"')>result.indexOf('Título original'));
  assert(result.indexOf('id="trabajos-reales"')<result.indexOf('Contenido original'));
 });
 test('produced pages and assets are intact and local links resolve',()=>{
  const provinces=[...new Set(WORKS.map(w=>w.key.split('/')[0]))];
+ assert.equal(WORKS.length,20);
+ const home=fs.readFileSync('public/index.html','utf8');assert.match(home,/ac-works-count-20/);assert.equal((home.match(/class="ac-work-card"/g)||[]).length,20);
  const pages=[['index.html',WORKS],['comunidades/index.html',WORKS.filter(w=>w.community)],...provinces.map(p=>[p+'/index.html',WORKS.filter(w=>w.key.startsWith(p+'/'))])];
  for(const town of towns){
    const works=matches(town,coords).map(x=>x.work);

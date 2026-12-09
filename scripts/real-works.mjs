@@ -240,11 +240,23 @@ export const WORKS = [
     detail: 'En viviendas próximas a zonas arboladas, la ubicación de la antena y las condiciones del entorno pueden influir en la recepción. Conviene comprobar la calidad de señal desde el punto de montaje antes de elegir la orientación y evitar amplificar innecesariamente una señal que ya llega correctamente.',
     related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
   },
+  {
+    id: 'trabajo-central-rover-nieva',
+    key: 'segovia/santa-maria-la-real-de-nieva',
+    place: 'Santa María la Real de Nieva',
+    title: 'Sustitución de central programable Rover Polar SAT',
+    image: '/assets/trabajos/santa-maria-la-real-de-nieva-central-rover-polar-sat.webp',
+    width: 865, height: 1536, edited: '2026-12-09',
+    alt: 'Central programable Satélite Rover Polar SAT instalada en una residencia de mayores de Santa María la Real de Nieva, Segovia',
+    summary: 'Sustitución de la central programable por una Rover Polar SAT en una residencia de mayores de Santa María la Real de Nieva, a raíz de un problema eléctrico.',
+    detail: 'En una instalación de televisión compartida por numerosas habitaciones, una incidencia eléctrica puede afectar a la cabecera y dejar varias tomas con problemas de recepción. Conviene comprobar la alimentación de la central y medir la señal antes de decidir si hay que reprogramarla o sustituirla. Resintonizar los televisores no resuelve una avería eléctrica de la cabecera.',
+    related: '#tdt', relatedLabel: 'Diagnóstico y reparación de instalaciones de televisión',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';
 const DOMAIN = 'https://antenistacerca.es';
-const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v11.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
+const STYLE = '<link id="ac-works-style" rel="stylesheet" href="/assets/trabajos-reales-v12.css"><script defer src="/assets/trabajos-lightbox-v1.js"></script>';
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const routeOf = t => t.provinciaSlug + '/' + t.slug;
 export function distance(a,b) {
