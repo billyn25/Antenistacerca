@@ -18,6 +18,7 @@ test('guide is a unique standalone page with correct scope, RF and links',()=>{
  assert.match(html,/acceso autonómico depende de la comunidad autónoma/);
  assert.match(html,/href="https:\/\/wa.me\/34614789945/);
  assert.ok(!html.includes('aria-current="page" href="/comunidades/"'));
+ assert.match(html, /<span class="ac-foot-location">Madrid · Guadalajara · Toledo<\/span>/);
  const body=html.match(/<main\b[\s\S]*?<\/main>/)[0];
  for(const [,href] of body.matchAll(/href="([^"]+)"/g)){
   if(href.startsWith('#'))assert(html.includes('id="'+href.slice(1)+'"'),href);

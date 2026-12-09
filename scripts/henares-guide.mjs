@@ -31,10 +31,10 @@ export function renderGuide(shell){
  .replace(/(<meta\s+property="og:url"\s+content=")[^"]*/i,'$1'+url)
  .replace(/<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,'')
  .replace(/<a class="ac-community-menu" aria-current="page"/g,'<a class="ac-community-menu"')
- .replace(/href="#(servicios|guias|mantenimiento|preguntas|administradores)"/g,(_,id)=>'href="/comunidades/#'+id+'"');
+ .replace(/href="#(servicios|guias|mantenimiento|preguntas|administradores)"/g,(_,id)=>id==='servicios'?'href="/#servicios"':'href="/comunidades/#'+id+'"');
  // Shared header should lead to the actual home sections, not nonexistent anchors.
  h=h.replace(/href="#(zonas|guias-tdt|soluciones-canales|ac-consulta|comunidades)"/g,(_,id)=>id==='ac-consulta'?'href="#contacto"':'href="/#'+id+'"');
- h=h.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,main);
+ h=h.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,main).replace('<span class="ac-foot-location">Zona norte · Castilla y León</span>','<span class="ac-foot-location">Madrid · Guadalajara · Toledo</span>');
  const article={'@context':'https://schema.org','@type':'Article',headline:guideTitle,description:guideDescription,datePublished:guideDate,dateModified:guideDate,inLanguage:'es-ES',mainEntityOfPage:{'@type':'WebPage','@id':url},author:{'@type':'Organization',name:'Antenista Cerca'},publisher:{'@type':'Organization',name:'Antenista Cerca'}};
  h=h.replace('</head>','<script type="application/ld+json">'+JSON.stringify(article)+'</script></head>');
  assert.equal((h.match(/<h1\b/g)||[]).length,1);
