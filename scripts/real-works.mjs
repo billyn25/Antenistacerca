@@ -252,6 +252,18 @@ export const WORKS = [
     detail: 'En una instalación de televisión compartida por numerosas habitaciones, una incidencia eléctrica puede afectar a la cabecera y dejar varias tomas con problemas de recepción. Conviene comprobar la alimentación de la central y medir la señal antes de decidir si hay que reprogramarla o sustituirla. Resintonizar los televisores no resuelve una avería eléctrica de la cabecera.',
     related: '#tdt', relatedLabel: 'Diagnóstico y reparación de instalaciones de televisión',
   },
+  {
+    id: 'trabajo-tdt-olatz-mutriku',
+    key: 'gipuzkoa/mutriku',
+    place: 'Olatz (Mutriku)',
+    title: 'TDT de España y Francia con Televés Ellipse y AVANT 12',
+    image: '/assets/trabajos/mutriku-olatz-tdt-ellipse.webp',
+    width: 864, height: 1536, edited: '2026-12-12',
+    alt: 'Antena Televés Ellipse instalada bajo el alero de un caserío de Olatz, Mutriku',
+    summary: 'Instalación del 12 de diciembre de 2026 en un caserío del barrio de Olatz para recibir la TDT de España y Francia, con una antena Televés Ellipse y una central programable AVANT 12.',
+    detail: 'En este punto llegaban señales reflejadas. Con la instalación mejoró el MER, una medida de la calidad de la señal digital. El sistema BOSS de la Ellipse regula automáticamente la ganancia para mantener un nivel de salida más estable, y su filtro ayuda a rechazar señales móviles 4G y 5G fuera de la banda de TDT. La AVANT 12 permite seleccionar y equilibrar los canales recibidos antes de repartirlos por la vivienda. Que aquí se recibiera TDT francesa no garantiza esa recepción en otros caseríos: conviene medir en cada emplazamiento.',
+    related: '#tdt', relatedLabel: 'Instalación y reparación de antenas TDT',
+  },
 ];
 export const RADIUS_KM = 20;
 export const EDITED = '2026-12-03';

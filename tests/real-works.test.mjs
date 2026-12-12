@@ -57,6 +57,20 @@ test('residencia de Santa María la Real de Nieva: ubicación auténtica y sin a
  assert.match(block,/href="\/segovia\/santa-maria-la-real-de-nieva\/#trabajo-central-rover-nieva"/);
  assert.doesNotMatch(block,/Trabajo realizado en Nieva/);
 });
+test('Olatz case documents dual TDT reception only in Mutriku and links from nearby Deba',()=>{
+ const work=WORKS.find(w=>w.id==='trabajo-tdt-olatz-mutriku');
+ assert.equal(work.key,'gipuzkoa/mutriku');
+ assert.equal(work.edited,'2026-12-12');
+ assert.match(work.summary,/TDT de España y Francia.*Ellipse.*AVANT 12/);
+ assert.match(work.detail,/reflejadas.*MER.*ganancia.*4G y 5G.*no garantiza/);
+ assert.doesNotMatch(JSON.stringify(work),/kostola/i);
+ const actual=byKey.get(work.key), near=byKey.get('gipuzkoa/deba');
+ assert(matches(actual,coords).some(m=>m.work===work&&m.local));
+ assert(matches(near,coords).some(m=>m.work===work&&!m.local));
+ const block=section(matches(near,coords),'near',near);
+ assert.match(block,/href="\/gipuzkoa\/mutriku\/#trabajo-tdt-olatz-mutriku"/);
+ assert.doesNotMatch(block,/Trabajo realizado en Deba/);
+});
 test('nearby cases explicitly distinguish location and link to municipal work, not false local claims',()=>{
  const town=byKey.get('guadalajara/marchamalo');
  const block=section(matches(town,coords),'near',town);
@@ -78,8 +92,8 @@ test('nearby cases explicitly distinguish location and link to municipal work, n
 });
 test('produced pages and assets are intact and local links resolve',()=>{
  const provinces=[...new Set(WORKS.map(w=>w.key.split('/')[0]))];
- assert.equal(WORKS.length,20);
- const home=fs.readFileSync('public/index.html','utf8');assert.match(home,/ac-works-count-20/);assert.equal((home.match(/class="ac-work-card"/g)||[]).length,20);
+ assert.equal(WORKS.length,21);
+ const home=fs.readFileSync('public/index.html','utf8');assert.match(home,/ac-works-count-21/);assert.equal((home.match(/class="ac-work-card"/g)||[]).length,21);
  const pages=[['index.html',WORKS],['comunidades/index.html',WORKS.filter(w=>w.community)],...provinces.map(p=>[p+'/index.html',WORKS.filter(w=>w.key.startsWith(p+'/'))])];
  for(const town of towns){
    const works=matches(town,coords).map(x=>x.work);
