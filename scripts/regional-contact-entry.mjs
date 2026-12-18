@@ -1,3 +1,4 @@
+import {applyIgorreEtb} from './igorre-etb.mjs';
 import {applyCoverageCopy} from './coverage-copy.mjs';
 import {applyHenaresGuide} from './henares-guide.mjs';
 import {applyHomeContactCleanup} from './home-contact-cleanup.mjs';
@@ -61,6 +62,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1]
   const communityTests=spawnSync(process.execPath,['--test','tests/communities-page.test.mjs'],{stdio:'inherit'});if(communityTests.error)throw communityTests.error;if(communityTests.status!==0)process.exit(communityTests.status||1);
   applyCommunity('public');
   applyRealWorks('public');
+  applyIgorreEtb('public');
   applyGuadalajara('public');
   applyPartnerNavigation('public');
   applyHomeContactCleanup('public');
